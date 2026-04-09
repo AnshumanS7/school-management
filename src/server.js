@@ -8,7 +8,7 @@
 require("dotenv").config();
 
 const express = require("express");
-const { testConnection } = require("./config/db");
+const { testConnection, initDatabase } = require("./config/db");
 const schoolRoutes = require("./routes/schoolRoutes");
 
 const app = express();
@@ -34,6 +34,9 @@ app.use("/api", schoolRoutes);
   try {
     // Verify MySQL is reachable before accepting traffic
     await testConnection();
+
+    // Auto-create the schools table if it doesn't exist
+    await initDatabase();
 
     app.listen(PORT, () => {
       console.log(`🚀 Server is running on http://localhost:${PORT}`);

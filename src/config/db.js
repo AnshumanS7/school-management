@@ -19,6 +19,10 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+
+  // Aiven (and most cloud MySQL providers) require SSL.
+  // Setting rejectUnauthorized to false allows self-signed certs.
+  ssl: { rejectUnauthorized: false },
 });
 
 /**
@@ -32,4 +36,25 @@ async function testConnection() {
   connection.release();
 }
 
-module.exports = { pool, testConnection };
+/**
+ * Auto-creates the schools table if it doesn't already exist.
+ * This removes the need to manually run schema.sql on new
+ * databases (e.g. cloud-hosted Aiven).
+ */
+async function initDatabase() {
+  const createTableSQL = `
+    CREATE TABLE IF NOT EXISTS schools (
+      id          INT             NOT NULL AUTO_INCREMENT,
+      name        VARCHAR(255)    NOT NULL,
+      address     VARCHAR(500)    NOT NULL,
+      latitude    FLOAT           NOT NULL,
+      longitude   FLOAT           NOT NULL,
+      created_at  TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `;
+  await pool.execute(createTableSQL);
+  console.log("✅ Schools table is ready.");
+}
+
+module.exports = { pool, testConnection, initDatabase };
