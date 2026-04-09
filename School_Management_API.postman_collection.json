@@ -7,7 +7,7 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "http://localhost:3000",
+      "value": "https://school-management-api-g7hw.onrender.com",
       "type": "string"
     }
   ],
@@ -31,8 +31,13 @@
             },
             "url": {
               "raw": "{{base_url}}/api/addSchool",
-              "host": ["{{base_url}}"],
-              "path": ["api", "addSchool"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addSchool"
+              ]
             },
             "description": "Creates a new school record with valid data.\n\n**Expected Response:** `201 Created`\n\n```json\n{\n  \"success\": true,\n  \"message\": \"School added successfully.\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Delhi Public School\",\n    \"address\": \"Sector 24, Mathura Road, New Delhi\",\n    \"latitude\": 28.5672,\n    \"longitude\": 77.241\n  }\n}\n```"
           },
@@ -42,7 +47,10 @@
               "status": "Created",
               "code": 201,
               "header": [
-                { "key": "Content-Type", "value": "application/json" }
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully.\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Delhi Public School\",\n    \"address\": \"Sector 24, Mathura Road, New Delhi\",\n    \"latitude\": 28.5672,\n    \"longitude\": 77.241\n  }\n}"
             }
@@ -64,8 +72,13 @@
             },
             "url": {
               "raw": "{{base_url}}/api/addSchool",
-              "host": ["{{base_url}}"],
-              "path": ["api", "addSchool"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addSchool"
+              ]
             },
             "description": "Adds a second school (Jaipur) to demonstrate proximity sorting.\n\n**Expected Response:** `201 Created`"
           },
@@ -75,7 +88,10 @@
               "status": "Created",
               "code": 201,
               "header": [
-                { "key": "Content-Type", "value": "application/json" }
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully.\",\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"St. Mary's Academy\",\n    \"address\": \"Civil Lines, Jaipur\",\n    \"latitude\": 26.9124,\n    \"longitude\": 75.7873\n  }\n}"
             }
@@ -97,8 +113,13 @@
             },
             "url": {
               "raw": "{{base_url}}/api/addSchool",
-              "host": ["{{base_url}}"],
-              "path": ["api", "addSchool"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addSchool"
+              ]
             },
             "description": "Adds a third school (Gurugram) to demonstrate proximity sorting.\n\n**Expected Response:** `201 Created`"
           },
@@ -108,7 +129,10 @@
               "status": "Created",
               "code": 201,
               "header": [
-                { "key": "Content-Type", "value": "application/json" }
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully.\",\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"Ryan International\",\n    \"address\": \"Sector 40, Gurugram\",\n    \"latitude\": 28.4595,\n    \"longitude\": 77.0266\n  }\n}"
             }
@@ -130,8 +154,13 @@
             },
             "url": {
               "raw": "{{base_url}}/api/addSchool",
-              "host": ["{{base_url}}"],
-              "path": ["api", "addSchool"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "addSchool"
+              ]
             },
             "description": "Demonstrates validation error handling with invalid data.\n- Empty name → rejected\n- Latitude 999 → out of range (-90 to 90)\n\n**Expected Response:** `400 Bad Request`\n\n```json\n{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": [\n    { \"field\": \"name\", \"message\": \"School name cannot be empty.\" },\n    { \"field\": \"latitude\", \"message\": \"Latitude must be ≤ 90.\" }\n  ]\n}\n```"
           },
@@ -141,7 +170,10 @@
               "status": "Bad Request",
               "code": 400,
               "header": [
-                { "key": "Content-Type", "value": "application/json" }
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
               ],
               "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": [\n    { \"field\": \"name\", \"message\": \"School name cannot be empty.\" },\n    { \"field\": \"latitude\", \"message\": \"Latitude must be ≤ 90.\" }\n  ]\n}"
             }
@@ -159,8 +191,13 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/api/listSchools?latitude=28.6139&longitude=77.2090",
-              "host": ["{{base_url}}"],
-              "path": ["api", "listSchools"],
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "listSchools"
+              ],
               "query": [
                 {
                   "key": "latitude",
@@ -182,7 +219,10 @@
               "status": "OK",
               "code": 200,
               "header": [
-                { "key": "Content-Type", "value": "application/json" }
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Schools retrieved and sorted by proximity.\",\n  \"count\": 3,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Delhi Public School\",\n      \"address\": \"Sector 24, Mathura Road, New Delhi\",\n      \"latitude\": 28.5672,\n      \"longitude\": 77.241,\n      \"distance_km\": 5.98\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Ryan International\",\n      \"address\": \"Sector 40, Gurugram\",\n      \"latitude\": 28.4595,\n      \"longitude\": 77.0266,\n      \"distance_km\": 24.15\n    },\n    {\n      \"id\": 2,\n      \"name\": \"St. Mary's Academy\",\n      \"address\": \"Civil Lines, Jaipur\",\n      \"latitude\": 26.9124,\n      \"longitude\": 75.7873,\n      \"distance_km\": 233.12\n    }\n  ]\n}"
             }
@@ -195,8 +235,13 @@
             "header": [],
             "url": {
               "raw": "{{base_url}}/api/listSchools",
-              "host": ["{{base_url}}"],
-              "path": ["api", "listSchools"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "listSchools"
+              ]
             },
             "description": "Demonstrates validation when latitude/longitude query parameters are missing.\n\n**Expected Response:** `400 Bad Request`\n\n```json\n{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": [\n    { \"field\": \"latitude\", \"message\": \"Latitude query parameter is required.\" },\n    { \"field\": \"longitude\", \"message\": \"Longitude query parameter is required.\" }\n  ]\n}\n```"
           },
@@ -206,7 +251,10 @@
               "status": "Bad Request",
               "code": 400,
               "header": [
-                { "key": "Content-Type", "value": "application/json" }
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
               ],
               "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": [\n    { \"field\": \"latitude\", \"message\": \"Latitude query parameter is required.\" },\n    { \"field\": \"longitude\", \"message\": \"Longitude query parameter is required.\" }\n  ]\n}"
             }
